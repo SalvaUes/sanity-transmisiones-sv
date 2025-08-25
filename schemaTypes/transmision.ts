@@ -62,5 +62,17 @@ export default defineType({
         title: 'SKU / Número de Parte',
         type: 'string',
     }),
+
+    defineField({
+  name: 'slug',
+  title: 'Slug (URL Amigable)',
+  type: 'slug',
+  options: {
+    source: 'marca', // Tomará el nombre de la marca como base
+    maxLength: 96,
+  },
+  validation: (Rule) => Rule.required(),
+}),
+
   ],
 })
